@@ -1,5 +1,7 @@
 package BookMyShow.enums.controller;
 
+import BookMyShow.enums.Entity.Seat;
+import BookMyShow.enums.Entity.Show;
 import BookMyShow.enums.Entity.Theatre;
 import BookMyShow.enums.enums.City;
 
@@ -17,5 +19,14 @@ public class TheatreController {
             throw new IllegalArgumentException("No theatres found for the given city: " + city);
         }
         return cityToTheatres.get(city);
+    }
+    public List<Show> findListOfShow(Theatre theatre){
+        return theatre.getListOfShow();
+    }
+    public List<Seat> findListOfSeat(Show show){
+        return show.getScreen().getSeats();
+    }
+    public void addTheatre(City city, Theatre theatre) {
+        cityToTheatres.computeIfAbsent(city, k -> new java.util.ArrayList<>()).add(theatre);
     }
 }
