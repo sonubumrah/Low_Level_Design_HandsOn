@@ -5,12 +5,14 @@ public class User {
     private String name;
     private String email;
     private String phone;
+    private BalanceSheet balanceSheet;
 
-    public User(String userId, String name, String email, String phone) {
+    public User(String userId, String name, String email, String phone, BalanceSheet balanceSheet) {
         this.userId = userId;
         this.name = name;
         this.email = email;
         this.phone = phone;
+        this.balanceSheet = balanceSheet;
     }
 
     // Getters and setters
@@ -44,5 +46,13 @@ public class User {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public BalanceSheet getBalanceSheet() {
+        return balanceSheet;
+    }
+
+    public void setBalanceSheet(BalanceSheet balanceSheet) {
+        this.balanceSheet = balanceSheet;
     }
 }

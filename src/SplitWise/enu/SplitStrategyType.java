@@ -1,6 +1,6 @@
 package SplitWise.enu;
 
-public enum SplitStrategy {
+public enum SplitStrategyType {
     EQUAL,
     EXACT,
     PERCENTAGE

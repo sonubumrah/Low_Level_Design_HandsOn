@@ -1,14 +1,19 @@
 package SplitWise.services;
 
+import SplitWise.Entity.Expenses;
 import SplitWise.Entity.Groups;
 import SplitWise.Entity.User;
-import SplitWise.enu.SplitStrategy;
+import SplitWise.enu.SplitStrategyType;
+import SplitWise.strategy.SplitStrategy;
+import SplitWise.strategy.SplitStrategyFactory;
 
 import java.util.List;
 import java.util.UUID;
 
 public class GroupServices {
     private List<Groups> groups;
+    private SplitStrategy splitStrategy;
+    private SplitStrategyFactory splitStrategyFactory;
 
     public GroupServices(List<Groups> groups) {
         this.groups = groups;
@@ -62,14 +67,18 @@ public class GroupServices {
         }
         return false;
     }
-    public boolean addExpenseToGroup(String groupName, double amount, User paidBy,  List<User> involvedMembers,SplitStrategy splitStrategy) {
-        if(groupName==null || groupName.isEmpty() || amount <= 0 || paidBy == null || involvedMembers == null || involvedMembers.isEmpty() || splitStrategy == null) {
+    public boolean addExpenseToGroup(Groups group, Expenses expense, List<User> involvedMembers) {
+        if(group == null || expense == null || involvedMembers == null || involvedMembers.isEmpty()) {
             System.out.println("Invalid input parameters for adding expense.");
             return false;
         }
+        splitStrategy=SplitStrategyFactory.getSplitStrategy(expense.getSplitStrategyType());
+        if(splitStrategy==null) {
+            System.out.println("Invalid split strategy type.");
+            return false;
+        }
+        splitStrategy.splitExpense(group, expense, involvedMembers);
         return true;
-
-
     }
     public boolean settleExpense(String groupId, User user1, User user2, double amount) {
         // Logic to settle an expense between two users in a group
