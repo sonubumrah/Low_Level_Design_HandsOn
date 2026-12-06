@@ -1,7 +1,9 @@
 package SplitWise.controller;
 
+import SplitWise.Entity.Expenses;
+import SplitWise.Entity.Groups;
 import SplitWise.Entity.User;
-import SplitWise.enu.SplitStrategy;
+import SplitWise.enu.SplitStrategyType;
 import SplitWise.services.GroupServices;
 
 import java.util.List;
@@ -23,8 +25,8 @@ public class GroupController {
     public boolean removeMemberFromGroup(String groupName, User user) {
         return groupService.removeMemberFromGroup(groupName, user);
     }
-    public boolean addExpenseToGroup(String groupName, double amount, User paidBy, List<User> involvedMembers, SplitStrategy splitStrategy) {
-       return groupService.addExpenseToGroup(groupName, amount, paidBy, involvedMembers, splitStrategy);
+    public boolean addExpenseToGroup(Groups group, double amount, Expenses expense, List<User> involvedMembers) {
+       return groupService.addExpenseToGroup(group, expense, involvedMembers);
     }
     public boolean settleExpense(String groupName, User user1, User user2, double amount) {
         // Logic to settle an expense between two users in the group

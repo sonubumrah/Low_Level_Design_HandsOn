@@ -1,5 +1,6 @@
 package SplitWise.Entity;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -10,7 +11,7 @@ public class Groups {
     private String groupOwnerId;
     private List<User> groupMembers;
     private User creator;
-
+    private List<Expenses> expenses= new ArrayList<>();
     public Groups(UUID groupId, String groupName, String groupDescription, String groupOwnerId, List<User> groupMembers, User creator) {
         this.groupId = groupId;
         this.groupName = groupName;
@@ -67,5 +68,8 @@ public class Groups {
 
     public void setCreator(User creator) {
         this.creator = creator;
+    }
+    public List<Expenses> getExpenses() {
+        return expenses;
     }
 }
