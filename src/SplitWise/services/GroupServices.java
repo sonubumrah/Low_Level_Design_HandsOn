@@ -80,9 +80,32 @@ public class GroupServices {
         splitStrategy.splitExpense(group, expense, involvedMembers);
         return true;
     }
-    public boolean settleExpense(String groupId, User user1, User user2, double amount) {
-        // Logic to settle an expense between two users in a group
-        return false;
+    public boolean settleExpense(Groups group, User user1, User user2) {
+       if(group == null || user1 == null || user2 == null) {
+            System.out.println("Invalid input parameters for settling expense.");
+            return false;
+        }
+       boolean user1InGroup = false;
+       boolean user2InGroup = false;
+        for(User user: group.getGroupMembers()) {
+            if(user.getUserId().equals(user1.getUserId())) {
+                user1InGroup = true;
+            }
+            if(user.getUserId().equals(user2.getUserId())) {
+                user2InGroup = true;
+            }
+        }
+        if(!user1InGroup || !user2InGroup) {
+            System.out.println("One or both users are not in the group.");
+            return false;
+        }
+        user1.getBalanceSheet().getExpenses().put(user2, 0.0);
+        user2.getBalanceSheet().getExpenses().put(user1, 0.0);
+        // Logic to settle the expense between user1 and user2
+        System.out.println("Expense settled between '" + user1.getName() + "' and '" + user2.getName() + "' in group '" + group.getGroupName() + "'.");
+
+        return true;
+        }
+
     }
 
-}
