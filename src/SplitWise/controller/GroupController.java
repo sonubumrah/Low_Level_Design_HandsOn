@@ -28,9 +28,7 @@ public class GroupController {
     public boolean addExpenseToGroup(Groups group, double amount, Expenses expense, List<User> involvedMembers) {
        return groupService.addExpenseToGroup(group, expense, involvedMembers);
     }
-    public boolean settleExpense(String groupName, User user1, User user2, double amount) {
-        // Logic to settle an expense between two users in the group
-        System.out.println("Expense of amount " + amount + " settled between '" + user1.getName() + "' and '" + user2.getName() + "' in group '" + groupName + "'.");
-        return true; // Return true if the expense was settled successfully
+    public boolean settleExpense(Groups group, User user1, User user2, double amount) {
+        return groupService.settleExpense(group, user1, user2);
     }
 }

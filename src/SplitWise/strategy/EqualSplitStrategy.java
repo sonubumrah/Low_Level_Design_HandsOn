@@ -18,12 +18,12 @@ public class EqualSplitStrategy implements SplitStrategy {
             if(!user.equals(paidBy)) {
                 // Update the balance for the user who owes money
                 System.out.println("Updating balance for " + user.getName() + ": owes " + splitAmount + " to " + paidBy.getName());
-                user.getBalanceSheet().put(paidBy, user.getBalanceSheet().getOrDefault(paidBy, 0.0) + splitAmount);
+                user.getBalanceSheet().getExpenses().put(paidBy, user.getBalanceSheet().getExpenses().getOrDefault(paidBy, 0.0) + splitAmount);
             }
             else {
                 // Update the balance for the user who paid
                 System.out.println("Updating balance for " + paidBy.getName() + ": paid " + splitAmount * (involvedMembers.size() - 1));
-                paidBy.getBalanceSheet().put(paidBy, paidBy.getBalanceSheet().getOrDefault(paidBy, 0.0) - splitAmount * (involvedMembers.size() - 1));
+                paidBy.getBalanceSheet().getExpenses().put(paidBy, paidBy.getBalanceSheet().getExpenses().getOrDefault(paidBy, 0.0) - splitAmount * (involvedMembers.size() - 1));
             }
 
         }
