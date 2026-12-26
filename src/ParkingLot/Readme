@@ -5,3 +5,15 @@ Function Requirements
 3. Each FLoor has Parking capacity
 4. For Now it will support two and four wheelers
 5. Bill will generate on hourly basis
+Cross Question List during Interview
+Why did you separate ParkingFloor and ParkingSpot?
+1. How will you prevent two vehicles from occupying the same spot?-> by using optimastic lock ;
+2. How will you find the nearest available parking spot efficiently?
+3. How will you extend the system without modifying existing business logic?
+4. How will you handle payment failures and duplicate requests?
+5. How will you implement the system using SOLID principles?
+which design pattern?
+1.factory 
+2.Strategy
+3.Optional(Observer and state)
+how will you store available spot?-> Map<SpotType, PriorityQueue<ParkingSpot>> for a simple nearest-first allocation policy.
