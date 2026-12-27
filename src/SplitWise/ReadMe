@@ -8,3 +8,20 @@ percentage wise
 5 Manage Group
 6 Manage Expenses Inside / Latter I will manage  outside group
 7 Balance Sheet for each User
+The things which I should take care during Interview
+1.Split Strategy, Balance Sheet, settlement inside and outside the group, concurrency
+Why not store every expense only?
+How will you minimize the number of transactions?(A->B, B->C)directly (A->C) Solution Use two priority queues:
+What if two users add expenses simultaneously?
+What if the same expense request arrives twice?
+What if expense creation succeeds but balance updating fails?
+1. How will you simplify debts?
+2. How will you prevent concurrent balance updates from losing data?
+3. How will you add a new split type without modifying existing code?
+4. How will you handle rounding issues?
+5. How will you design database tables?
+6. How will you handle expense deletion and modification?
+7. How will you prevent duplicate expenses?
+8. How will you handle partial settlements?
+9. How will you maintain transaction history?
+10. How will you support multiple currencies?
