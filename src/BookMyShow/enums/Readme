@@ -3,3 +3,32 @@ LLD of Book My show FR
 2.it will list down all the seats for a show
 2.then we can book the seats  of Listed show
 3.we are also supporting payment method
+The mainly focus on seat booking, concurrency, temporary seat locking, payment processing, booking lifecycle and database consistency.
+1. How will you prevent two users from booking the same seat?
+2. What if two users select the same seat simultaneously?
+3. What is optimistic locking?
+4. What is pessimistic locking?
+5. Which locking mechanism is better and why?
+6. Why do we need temporary seat locking?
+7. How long should a seat remain locked?
+8. What happens if a user doesn't complete payment?
+9. How will you automatically release expired seats?
+10. What if a user selects multiple seats and one is already booked?
+11. How will you ensure all selected seats are reserved together or none are reserved?
+12. How will you handle concurrency across multiple Spring Boot instances?
+Why not keep the DB transaction open during payment?->It holds locks for too long and reduces throughput.
+Overall booking flow
+1. User selects seats
+Example: A1 and A2
+2. Validate availability
+Acquire database row locks
+3. Create temporary hold
+Set status = LOCKED and expiry time
+4. Process payment
+
+Success
+BOOKED
+Confirm booking
+
+Failure / expiry
+AVAILABLE
