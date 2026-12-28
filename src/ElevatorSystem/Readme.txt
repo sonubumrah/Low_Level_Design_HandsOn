@@ -10,3 +10,4 @@ Thread-safe (concurrent calls).
 Idempotent (same button press twice = same effect).
 No starvation (every floor eventually served).
 Fault-tolerant (one elevator dies → others take over).
+Elevator System question tests your understanding of OOP, design patterns, scheduling algorithms, concurrency, and extensibility.
